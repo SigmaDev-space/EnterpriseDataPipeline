@@ -186,7 +186,7 @@ That represents two changed rows per table, each represented by its before and a
 The repository follows the Databricks Asset Bundle Python project layout:
 
 ```text
-enterprise-data-pipeline/
+EnterpriseDataPipeline/
 ├── .github/
 │   └── workflows/
 │       └── deploy.yml
@@ -210,7 +210,7 @@ The project also contains the Bronze, Silver, and Gold implementation modules un
 
 ## Configuration
 
-The bundle is named `enterprise_data_pipeline` and defines two targets:
+The bundle is named `EnterpriseDataPipeline` and defines two targets:
 
 | Target | Mode | Catalog | Schema |
 |---|---|---|---|
@@ -237,8 +237,8 @@ Set them under the repository's **Settings → Secrets and variables → Actions
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/alkeshnagar56/enterprise-data-pipeline.git
-cd enterprise-data-pipeline
+git clone https://github.com/SigmaDev-space/EnterpriseDataPipeline.git
+cd EnterpriseDataPipeline
 ```
 
 ### 2. Set up the Python environment
@@ -287,13 +287,13 @@ The screenshots below are from the project's successful validation run and deplo
 
 The run output shows the CDF change records, successful CDF validation, 11 records written to `project_work.dev.gold_daily_sales`, and the final pipeline success message.
 
-![Databricks CDF validation and Gold transformation success](docs/images/databricks-cdf-and-gold-success.png)
+![Databricks CDF validation and Gold transformation success](docs/images/databricks-cdf-and-goldsuccess.png)
 
 ### GitHub Actions: CI/CD deployment success
 
 The workflow completed successfully for commit `836551f` (`Implement Delta CDF reading and incremental CDC demo events`). The workflow validates and deploys the bundle to the Databricks development target.
 
-![GitHub Actions deployment workflow succeeded](docs/images/github-actions-deploy-success.png)
+![GitHub Actions deployment workflow succeeded](docs/images/github-actions-deployment-success.png)
 
 ## Important implementation notes and limitations
 
