@@ -1,4 +1,4 @@
-﻿from pyspark.sql import SparkSession
+from pyspark.sql import SparkSession
 from pyspark.sql.functions import col, current_timestamp
 
 ENTITIES = (
@@ -28,8 +28,7 @@ def ingest_entity(
 
     # Read CSV files using Auto Loader
     entity_df = (
-        spark.readStream
-        .format("cloudFiles")
+        spark.readStream.format("cloudFiles")
         .option("cloudFiles.format", "csv")
         .option("cloudFiles.schemaLocation", schema_path)
         .option("cloudFiles.schemaEvolutionMode", "addNewColumns")
@@ -39,16 +38,13 @@ def ingest_entity(
     )
 
     # Add ingestion metadata
-    entity_df = (
-        entity_df
-        .withColumn("_ingestion_timestamp", current_timestamp())
-        .withColumn("_source_file", col("_metadata.file_path"))
+    entity_df = entity_df.withColumn("_ingestion_timestamp", current_timestamp()).withColumn(
+        "_source_file", col("_metadata.file_path")
     )
 
     # Write records into Bronze Delta table
     query = (
-        entity_df.writeStream
-        .format("delta")
+        entity_df.writeStream.format("delta")
         .outputMode("append")
         .option("checkpointLocation", checkpoint_path)
         .trigger(availableNow=True)
